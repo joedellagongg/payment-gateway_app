@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #f0fdf4;
+      --surface: #ffffff;
+      --navy:    #12122a;
+      --border:  rgba(0,0,0,0.08);
+      --text-1:  #111118;
+      --text-2:  #5a5a72;
+      --text-3:  #9898b0;
+      --green:   #16a34a;
+      --green-bg:#dcfce7;
+      --green-bd:#86efac;
+      --shadow:  0 2px 12px rgba(0,0,0,0.07), 0 0 0 0.5px rgba(0,0,0,0.06);
+      --radius:  14px;
+      --radius-sm: 8px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+      animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Icon banner */
+    .banner {
+      background: var(--green-bg);
+      border-bottom: 1px solid var(--green-bd);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .icon-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .banner-title {
+      font-size: 18px; font-weight: 600; color: #14532d;
+      text-align: center;
+    }
+    .banner-sub {
+      font-size: 13px; color: #166534; text-align: center;
+    }
+
+    /* Details */
+    .details {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--text-3); margin-bottom: 12px;
+    }
+    .detail-row {
+      display: flex; justify-content: space-between;
+      align-items: center; padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-row .key   { font-size: 13px; color: var(--text-2); }
+    .detail-row .value { font-size: 13px; color: var(--text-1); font-family: 'DM Mono', monospace; }
+    .detail-row .value.amount { font-size: 15px; font-weight: 600; color: var(--green); }
+
+    /* Action */
+    .actions { padding: 1.25rem 1.5rem; }
+    .btn-back {
+      display: block; width: 100%; padding: 14px;
+      background: var(--navy); border: none;
+      border-radius: var(--radius-sm);
+      color: #fff; font-size: 14px; font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      text-align: center; text-decoration: none;
+      cursor: pointer; transition: opacity 0.15s;
+    }
+    .btn-back:hover { opacity: 0.85; }
+
+    @media (max-width: 480px) {
+      body { padding: 1rem 0.75rem; justify-content: flex-start; padding-top: 2rem; }
+      .banner { padding: 1.5rem 1.25rem; }
+      .details, .actions { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Banner -->
+    <div class="banner">
+      <div class="icon-circle">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="banner-title">Payment successful</div>
+      <div class="banner-sub">Your transaction has been confirmed.</div>
+    </div>
+
+    <!-- Transaction details -->
+    <div class="details">
+      <div class="section-label">Transaction details</div>
+      <div class="detail-row">
+        <span class="key">Payment ID</span>
+        <span class="value">#<%= payment.id %></span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Amount paid</span>
+        <span class="value amount">&#8369;<%= payment.amount %></span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Status</span>
+        <span class="value"><%= payment.status %></span>
+      </div>
+    </div>
+
+    <!-- Action -->
+    <div class="actions">
+      <a href="/checkout/<%= payment.id %>" class="btn-back">Back to checkout</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
